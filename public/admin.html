@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cubing Arena | Admin</title>
+    <meta name="description" content="Administrative dashboard for Cubing Arena operations and user moderation." />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="canonical" href="https://cubewebnathan.netlify.app/admin" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="theme-color" content="#0f172a" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Cubing Arena" />
+    <meta property="og:title" content="Cubing Arena | Admin" />
+    <meta property="og:description" content="Administrative dashboard for Cubing Arena operations and user moderation." />
+    <meta property="og:url" content="https://cubewebnathan.netlify.app/admin" />
+    <meta property="og:image" content="https://cubewebnathan.netlify.app/tanstack-circle-logo.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Cubing Arena | Admin" />
+    <meta name="twitter:description" content="Administrative dashboard for Cubing Arena operations and user moderation." />
+    <meta name="twitter:image" content="https://cubewebnathan.netlify.app/tanstack-circle-logo.png" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script defer src="/script.js"></script>
+  </head>
+  <body data-page="admin">
+    <header class="navbar"></header>
+    <main class="container">
+      <section class="hero"><h1>Admin Panel</h1><p>Protected by role verification through Netlify Functions.</p></section>
+      <section class="card">
+        <div id="adminStatus" class="status"></div>
+        <div class="row">
+          <button id="loadUsers" class="primary" type="button">View Users</button>
+          <button id="loadAllSolves" class="ghost" type="button">View All Solves</button>
+        </div>
+      </section>
+
+      <section class="card" style="margin-top:1rem;">
+        <h2>Users</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>User ID</th><th>Name</th><th>Email</th><th>Role</th><th>Action</th></tr></thead>
+            <tbody id="adminUsersBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card" style="margin-top:1rem;">
+        <h2>All Solves</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>User</th><th>Cube</th><th>Time</th><th>Date</th></tr></thead>
+            <tbody id="adminSolvesBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <section id="cookieBanner" class="cookie-banner" role="dialog" aria-live="polite" aria-label="Cookie consent">
+      <p>Use local storage cookies for session and timer preferences?</p>
+      <div class="row">
+        <button id="cookieAccept" class="primary">Accept</button>
+        <button id="cookieDecline" class="ghost">Decline</button>
+      </div>
+    </section>
+  </body>
+</html>

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="google-site-verification"
+      content="vEZdWD8EXmhfrZXq3CqrPw-KJszXdBhqVQ9OJpCb7zg"
+    />
+    <title>Cubing Arena | Home</title>
+    <meta
+      name="description"
+      content="Cubing Arena is a speedcubing platform with a precision timer, tracked sessions, and global leaderboard performance."
+    />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <link rel="canonical" href="https://cubewebnathan.netlify.app/" />
+    <meta name="application-name" content="Cubing Arena" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#0f172a" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Cubing Arena" />
+    <meta property="og:title" content="Cubing Arena | Home" />
+    <meta
+      property="og:description"
+      content="Practice faster with a competition-style timer and compare results on a shared cubing leaderboard."
+    />
+    <meta property="og:url" content="https://cubewebnathan.netlify.app/" />
+    <meta property="og:image" content="https://cubewebnathan.netlify.app/tanstack-circle-logo.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Cubing Arena | Home" />
+    <meta
+      name="twitter:description"
+      content="Practice faster with a competition-style timer and compare results on a shared cubing leaderboard."
+    />
+    <meta name="twitter:image" content="https://cubewebnathan.netlify.app/tanstack-circle-logo.png" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Cubing Arena",
+        "url": "https://cubewebnathan.netlify.app/",
+        "description": "Speedcubing platform with a precision timer and leaderboard.",
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "https://cubewebnathan.netlify.app/?q={search_term_string}",
+          "query-input": "required name=search_term_string"
+        }
+      }
+    </script>
+    <script src="/config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script defer src="/script.js"></script>
+  </head>
+  <body data-page="home">
+    <header class="navbar"></header>
+    <main class="container">
+      <section class="hero">
+        <h1>Cube Faster. Track Smarter.</h1>
+        <p>
+          Cubing Arena is a production-ready speedcubing platform with a precision timer, secure auth,
+          role-based admin controls, and global leaderboard support through Netlify Functions.
+        </p>
+      </section>
+
+      <section class="grid grid-2">
+        <article class="card">
+          <span class="badge">Timer</span>
+          <h2>Competition-Style Sessions</h2>
+          <p class="footer-note">Spacebar start/stop, optional 15-second inspection, Ao5/Ao12, and per-cube stats.</p>
+          <a href="/timer" class="badge">Open Timer</a>
+        </article>
+        <article class="card">
+          <span class="badge">Leaderboard</span>
+          <h2>Compare Global Times</h2>
+          <p class="footer-note">Filter by cube type and track where each session ranks.</p>
+          <a href="/leaderboard" class="badge">View Rankings</a>
+        </article>
+      </section>
+
+      <section id="algorithms" class="card" style="margin-top:1rem;">
+        <h2>Algorithm Quick Set</h2>
+        <p class="footer-note">Starter references for common last-layer cases.</p>
+        <div class="grid grid-2">
+          <div>
+            <h3>2-Look OLL</h3>
+            <p class="footer-note">Sune: <code>R U R' U R U2 R'</code></p>
+            <p class="footer-note">Anti-Sune: <code>R' U' R U' R' U2 R</code></p>
+          </div>
+          <div>
+            <h3>2-Look PLL</h3>
+            <p class="footer-note">T Perm: <code>R U R' U' R' F R2 U' R' U' R U R' F'</code></p>
+            <p class="footer-note">U Perm: <code>R U' R U R U R U' R' U' R2</code></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <section id="cookieBanner" class="cookie-banner" role="dialog" aria-live="polite" aria-label="Cookie consent">
+      <p>Use local storage cookies for session and timer preferences?</p>
+      <div class="row">
+        <button id="cookieAccept" class="primary">Accept</button>
+        <button id="cookieDecline" class="ghost">Decline</button>
+      </div>
+    </section>
+  </body>
+</html>

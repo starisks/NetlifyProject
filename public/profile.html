@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cubing Arena | Profile</title>
+    <meta name="description" content="Review account details and personal bests in the Cubing Arena profile area." />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="canonical" href="https://cubewebnathan.netlify.app/profile" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="theme-color" content="#0f172a" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Cubing Arena" />
+    <meta property="og:title" content="Cubing Arena | Profile" />
+    <meta property="og:description" content="Review account details and personal bests in the Cubing Arena profile area." />
+    <meta property="og:url" content="https://cubewebnathan.netlify.app/profile" />
+    <meta property="og:image" content="https://cubewebnathan.netlify.app/tanstack-circle-logo.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Cubing Arena | Profile" />
+    <meta name="twitter:description" content="Review account details and personal bests in the Cubing Arena profile area." />
+    <meta name="twitter:image" content="https://cubewebnathan.netlify.app/tanstack-circle-logo.png" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script defer src="/script.js"></script>
+  </head>
+  <body data-page="profile">
+    <header class="navbar"></header>
+    <main class="container">
+      <section class="hero"><h1>Your Profile</h1><p>Manage account session and review personal solve history.</p></section>
+      <section class="grid grid-2">
+        <article class="card">
+          <h2>Account</h2>
+          <div id="profileStatus" class="status"></div>
+          <p class="footer-note">Name: <strong id="profileName">-</strong></p>
+          <p class="footer-note">Email: <strong id="profileEmail">-</strong></p>
+          <p class="footer-note">Role: <strong id="profileRole">-</strong></p>
+          <button id="logoutButton" class="danger" type="button">Logout</button>
+        </article>
+        <article class="card">
+          <h2>Personal Bests</h2>
+          <p class="footer-note">2x2: <strong id="pb2x2">-</strong></p>
+          <p class="footer-note">3x3: <strong id="pb3x3">-</strong></p>
+          <p class="footer-note">4x4: <strong id="pb4x4">-</strong></p>
+        </article>
+      </section>
+    </main>
+
+    <section id="cookieBanner" class="cookie-banner" role="dialog" aria-live="polite" aria-label="Cookie consent">
+      <p>Use local storage cookies for session and timer preferences?</p>
+      <div class="row">
+        <button id="cookieAccept" class="primary">Accept</button>
+        <button id="cookieDecline" class="ghost">Decline</button>
+      </div>
+    </section>
+  </body>
+</html>

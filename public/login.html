@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cubing Arena | Login</title>
+    <meta name="description" content="Log in to Cubing Arena to sync solves and access personalized cubing stats." />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="canonical" href="https://cubewebnathan.netlify.app/login" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="theme-color" content="#0f172a" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Cubing Arena" />
+    <meta property="og:title" content="Cubing Arena | Login" />
+    <meta property="og:description" content="Log in to Cubing Arena to sync solves and view personalized results." />
+    <meta property="og:url" content="https://cubewebnathan.netlify.app/login" />
+    <meta property="og:image" content="https://cubewebnathan.netlify.app/tanstack-circle-logo.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Cubing Arena | Login" />
+    <meta name="twitter:description" content="Log in to Cubing Arena to sync solves and view personalized results." />
+    <meta name="twitter:image" content="https://cubewebnathan.netlify.app/tanstack-circle-logo.png" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script defer src="/script.js"></script>
+  </head>
+  <body data-page="login">
+    <header class="navbar"></header>
+    <main class="container">
+      <section class="hero"><h1>Login</h1><p>Use email/password or OAuth providers.</p></section>
+      <section class="card" style="max-width:540px; margin:0 auto;">
+        <div id="loginStatus" class="status"></div>
+        <form id="loginForm">
+          <label class="label">Email<input id="loginEmail" type="email" required /></label>
+          <label class="label">Password<input id="loginPassword" type="password" required minlength="6" /></label>
+          <button id="loginButton" class="primary" type="submit">Login</button>
+        </form>
+        <div class="row">
+          <button id="googleLogin" class="ghost" type="button">Google OAuth</button>
+          <button id="githubLogin" class="ghost" type="button">GitHub OAuth</button>
+        </div>
+        <p class="footer-note">No account? <a href="/register" class="badge">Register</a></p>
+      </section>
+    </main>
+
+    <section id="cookieBanner" class="cookie-banner" role="dialog" aria-live="polite" aria-label="Cookie consent">
+      <p>Use local storage cookies for session and timer preferences?</p>
+      <div class="row">
+        <button id="cookieAccept" class="primary">Accept</button>
+        <button id="cookieDecline" class="ghost">Decline</button>
+      </div>
+    </section>
+  </body>
+</html>

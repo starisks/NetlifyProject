@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cubing Arena | Leaderboard</title>
+    <meta
+      name="description"
+      content="Explore global Cubing Arena rankings and compare solve times by cube type."
+    />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <link rel="canonical" href="https://cubewebnathan.netlify.app/leaderboard" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="theme-color" content="#0f172a" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Cubing Arena" />
+    <meta property="og:title" content="Cubing Arena | Leaderboard" />
+    <meta property="og:description" content="Explore global cubing rankings and compare times by cube type." />
+    <meta property="og:url" content="https://cubewebnathan.netlify.app/leaderboard" />
+    <meta property="og:image" content="https://cubewebnathan.netlify.app/tanstack-circle-logo.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Cubing Arena | Leaderboard" />
+    <meta name="twitter:description" content="Explore global cubing rankings and compare times by cube type." />
+    <meta name="twitter:image" content="https://cubewebnathan.netlify.app/tanstack-circle-logo.png" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script defer src="/script.js"></script>
+  </head>
+  <body data-page="leaderboard">
+    <header class="navbar"></header>
+    <main class="container">
+      <section class="hero"><h1>Leaderboard</h1><p>Best recorded times synced through serverless APIs.</p></section>
+      <section class="card">
+        <div class="row">
+          <label class="label">Cube Type Filter
+            <select id="leaderboardCube">
+              <option value="all" selected>All</option>
+              <option value="2x2">2x2</option>
+              <option value="3x3">3x3</option>
+              <option value="4x4">4x4</option>
+            </select>
+          </label>
+          <div>
+            <button id="refreshLeaderboard" class="primary" type="button">Refresh</button>
+          </div>
+        </div>
+        <div id="leaderboardStatus" class="status"></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Rank</th><th>User</th><th>Cube</th><th>Time</th><th>Date</th></tr></thead>
+            <tbody id="leaderboardBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <section id="cookieBanner" class="cookie-banner" role="dialog" aria-live="polite" aria-label="Cookie consent">
+      <p>Use local storage cookies for session and timer preferences?</p>
+      <div class="row">
+        <button id="cookieAccept" class="primary">Accept</button>
+        <button id="cookieDecline" class="ghost">Decline</button>
+      </div>
+    </section>
+  </body>
+</html>

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cubing Arena | Timer</title>
+    <meta
+      name="description"
+      content="Use the Cubing Arena timer for competition-style solves, inspection mode, and running averages."
+    />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <link rel="canonical" href="https://cubewebnathan.netlify.app/timer" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="theme-color" content="#0f172a" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Cubing Arena" />
+    <meta property="og:title" content="Cubing Arena | Timer" />
+    <meta
+      property="og:description"
+      content="Track solves with spacebar controls, optional inspection, Ao5/Ao12 stats, and local history."
+    />
+    <meta property="og:url" content="https://cubewebnathan.netlify.app/timer" />
+    <meta property="og:image" content="https://cubewebnathan.netlify.app/tanstack-circle-logo.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Cubing Arena | Timer" />
+    <meta
+      name="twitter:description"
+      content="Track solves with spacebar controls, optional inspection, Ao5/Ao12 stats, and local history."
+    />
+    <meta name="twitter:image" content="https://cubewebnathan.netlify.app/tanstack-circle-logo.png" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script defer src="/script.js"></script>
+  </head>
+  <body data-page="timer">
+    <header class="navbar"></header>
+    <main class="container">
+      <section class="hero">
+        <h1>Speedcubing Timer</h1>
+        <p>Press <code>Space</code> to start and stop. Inspection mode emulates competition conditions.</p>
+      </section>
+
+      <section class="grid grid-2">
+        <article class="card">
+          <div class="row">
+            <label class="label">Cube Type
+              <select id="cubeType">
+                <option value="2x2">2x2</option>
+                <option value="3x3" selected>3x3</option>
+                <option value="4x4">4x4</option>
+              </select>
+            </label>
+            <label class="label">Inspection
+              <select id="inspectionMode">
+                <option value="off" selected>Off</option>
+                <option value="on">15s</option>
+              </select>
+            </label>
+          </div>
+          <div id="timerDisplay" class="timer-display">00:00.000</div>
+          <div id="timerState" class="timer-state">Ready</div>
+          <button id="clearSolves" class="ghost">Clear Local Solves</button>
+        </article>
+
+        <article class="card">
+          <h2>Session Stats</h2>
+          <p class="footer-note">Ao5: <strong id="ao5Value">-</strong></p>
+          <p class="footer-note">Ao12: <strong id="ao12Value">-</strong></p>
+          <p class="footer-note">Last solve: <strong id="lastSolveValue">-</strong></p>
+          <div id="timerStatus" class="status"></div>
+        </article>
+      </section>
+
+      <section class="card" style="margin-top:1rem;">
+        <h2>Recent Solves</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Time</th><th>Cube</th><th>When</th><th>Sync</th></tr>
+            </thead>
+            <tbody id="solvesTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <section id="cookieBanner" class="cookie-banner" role="dialog" aria-live="polite" aria-label="Cookie consent">
+      <p>Use local storage cookies for session and timer preferences?</p>
+      <div class="row">
+        <button id="cookieAccept" class="primary">Accept</button>
+        <button id="cookieDecline" class="ghost">Decline</button>
+      </div>
+    </section>
+  </body>
+</html>

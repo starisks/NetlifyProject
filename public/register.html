@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cubing Arena | Register</title>
+    <meta
+      name="description"
+      content="Create a Cubing Arena account to save solves, track progress, and appear on leaderboards."
+    />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="canonical" href="https://cubewebnathan.netlify.app/register" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="theme-color" content="#0f172a" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Cubing Arena" />
+    <meta property="og:title" content="Cubing Arena | Register" />
+    <meta
+      property="og:description"
+      content="Create a Cubing Arena account to save solves, track progress, and appear on leaderboards."
+    />
+    <meta property="og:url" content="https://cubewebnathan.netlify.app/register" />
+    <meta property="og:image" content="https://cubewebnathan.netlify.app/tanstack-circle-logo.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Cubing Arena | Register" />
+    <meta
+      name="twitter:description"
+      content="Create a Cubing Arena account to save solves, track progress, and appear on leaderboards."
+    />
+    <meta name="twitter:image" content="https://cubewebnathan.netlify.app/tanstack-circle-logo.png" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script defer src="/script.js"></script>
+  </head>
+  <body data-page="register">
+    <header class="navbar"></header>
+    <main class="container">
+      <section class="hero"><h1>Create Account</h1><p>Register with email/password to save solves and appear on leaderboards.</p></section>
+      <section class="card" style="max-width:540px; margin:0 auto;">
+        <div id="registerStatus" class="status"></div>
+        <form id="registerForm">
+          <label class="label">Display Name<input id="registerName" type="text" required minlength="2" /></label>
+          <label class="label">Email<input id="registerEmail" type="email" required /></label>
+          <label class="label">Password<input id="registerPassword" type="password" required minlength="6" /></label>
+          <button id="registerButton" class="primary" type="submit">Create Account</button>
+        </form>
+        <p class="footer-note">Already registered? <a href="/login" class="badge">Login</a></p>
+      </section>
+    </main>
+
+    <section id="cookieBanner" class="cookie-banner" role="dialog" aria-live="polite" aria-label="Cookie consent">
+      <p>Use local storage cookies for session and timer preferences?</p>
+      <div class="row">
+        <button id="cookieAccept" class="primary">Accept</button>
+        <button id="cookieDecline" class="ghost">Decline</button>
+      </div>
+    </section>
+  </body>
+</html>
