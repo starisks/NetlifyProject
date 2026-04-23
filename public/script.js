@@ -62,8 +62,28 @@ function writeLocalSolves(solves) {
 }
 
 function pushSolve(solve) {
+  if (!solve || typeof solve !== "object") return;
+  const timeMs = Math.round(Number(solve.timeMs));
+  if (!Number.isFinite(timeMs) || timeMs <= 0) return;
+  const cubeType = String(solve.cubeType || "").trim() || "3x3";
+  const createdAtRaw = String(solve.createdAt || "");
+  const createdAt = Number.isNaN(new Date(createdAtRaw).getTime()) ? new Date().toISOString() : createdAtRaw;
+  const id = solve.id ? String(solve.id) : "";
+  const nextSolve = {
+    id,
+    timeMs,
+    cubeType,
+    createdAt,
+    synced: Boolean(solve.synced),
+  };
   const solves = readLocalSolves();
-  solves.unshift(solve);
+  const duplicate = solves.some(
+    (entry) =>
+      (id && entry.id && String(entry.id) === id) ||
+      (Number(entry.timeMs) === timeMs && String(entry.cubeType) === cubeType && String(entry.createdAt) === createdAt),
+  );
+  if (duplicate) return;
+  solves.unshift(nextSolve);
   writeLocalSolves(solves.slice(0, 250));
 }
 
@@ -528,16 +548,55 @@ function initTimerPage() {
   const inspectionMode = $("inspectionMode");
   const solvesBody = $("solvesTableBody");
 
+  if (!display || !stateLabel) return;
+
   let timerStart = 0;
-  let timerInterval = null;
-  let inspectionInterval = null;
+  let timerFrame = null;
+  let resetStateTimeout = null;
   let isRunning = false;
-  let isInspecting = false;
-  let inspectionRemaining = 15;
+  let spaceHeld = false;
+  let lockUntil = 0;
+
+  const TIMER_STATES = ["inspection", "ready", "running", "finished"];
+  const INPUT_GUARD_MS = 120;
+  const FINISH_FLASH_MS = 260;
+
+  const isValidSolve = (solve) => {
+    if (!solve || typeof solve !== "object") return false;
+    const timeMs = Number(solve.timeMs);
+    if (!Number.isFinite(timeMs) || timeMs <= 0) return false;
+    if (!String(solve.cubeType || "").trim()) return false;
+    const created = new Date(solve.createdAt || "");
+    return !Number.isNaN(created.getTime());
+  };
+
+  const applyTimerState = (nextState, label) => {
+    display.classList.remove(...TIMER_STATES);
+    stateLabel.classList.remove(...TIMER_STATES);
+    display.classList.add(nextState);
+    stateLabel.classList.add(nextState);
+    if (label) stateLabel.textContent = label;
+  };
+
+  const inspectionLabel = () => (inspectionMode.value === "on" ? "Inspection" : "Ready");
+
+  const setInspectionState = () => {
+    applyTimerState("inspection", inspectionLabel());
+  };
+
+  const stopTimingLoop = () => {
+    if (timerFrame !== null) {
+      cancelAnimationFrame(timerFrame);
+      timerFrame = null;
+    }
+  };
 
   const renderStats = () => {
     const selectedCube = cubeTypeSelect.value;
-    const solves = readLocalSolves().filter((s) => s.cubeType === selectedCube);
+    const solves = readLocalSolves()
+      .filter(isValidSolve)
+      .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
+      .filter((s) => s.cubeType === selectedCube);
     const times = solves.map((s) => s.timeMs);
     const ao5 = averageOf(5, times);
     const ao12 = averageOf(12, times);
@@ -547,7 +606,12 @@ function initTimerPage() {
   };
 
   const renderTable = () => {
-    const solves = readLocalSolves();
+    const solves = readLocalSolves()
+      .filter(isValidSolve)
+      .sort((a, b) => {
+        if (a.timeMs !== b.timeMs) return a.timeMs - b.timeMs;
+        return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
+      });
     solvesBody.innerHTML = solves
       .slice(0, 40)
       .map(
@@ -567,6 +631,7 @@ function initTimerPage() {
   };
 
   const syncSolve = async (solve) => {
+    if (!isValidSolve(solve)) return;
     try {
       const session = await supabase?.auth.getSession();
       if (!session?.data?.session) {
@@ -578,7 +643,11 @@ function initTimerPage() {
         body: JSON.stringify({ cubeType: solve.cubeType, timeMs: solve.timeMs, createdAt: solve.createdAt }),
       });
       const solves = readLocalSolves();
-      const idx = solves.findIndex((s) => s.createdAt === solve.createdAt && s.timeMs === solve.timeMs);
+      const idx = solves.findIndex(
+        (s) =>
+          (solve.id && s.id && String(s.id) === String(solve.id)) ||
+          (s.createdAt === solve.createdAt && s.timeMs === solve.timeMs && s.cubeType === solve.cubeType),
+      );
       if (idx >= 0) {
         solves[idx].synced = true;
         writeLocalSolves(solves);
@@ -590,78 +659,111 @@ function initTimerPage() {
     }
   };
 
-  const startTimer = () => {
-    timerStart = performance.now();
-    isRunning = true;
-    stateLabel.textContent = "Running";
-    timerInterval = setInterval(() => {
-      display.textContent = formatTime(performance.now() - timerStart);
-    }, 10);
+  const updateTimerFrame = () => {
+    if (!isRunning) return;
+    display.textContent = formatTime(performance.now() - timerStart);
+    timerFrame = requestAnimationFrame(updateTimerFrame);
   };
 
-  const startInspection = () => {
-    isInspecting = true;
-    inspectionRemaining = 15;
-    stateLabel.textContent = "Inspection: 15";
-    inspectionInterval = setInterval(() => {
-      inspectionRemaining -= 1;
-      if (inspectionRemaining <= 0) {
-        clearInterval(inspectionInterval);
-        isInspecting = false;
-        startTimer();
-      } else {
-        stateLabel.textContent = `Inspection: ${inspectionRemaining}`;
-      }
-    }, 1000);
+  const startTimer = () => {
+    clearTimeout(resetStateTimeout);
+    stopTimingLoop();
+    display.classList.remove("flash-lock");
+    display.textContent = "00:00.000";
+    timerStart = performance.now();
+    isRunning = true;
+    applyTimerState("running", "Solving");
+    timerFrame = requestAnimationFrame(updateTimerFrame);
   };
 
   const stopTimer = () => {
-    clearInterval(timerInterval);
+    stopTimingLoop();
+    clearTimeout(resetStateTimeout);
     isRunning = false;
     const elapsed = performance.now() - timerStart;
     display.textContent = formatTime(elapsed);
-    stateLabel.textContent = "Stopped";
-
     const solve = {
+      id: `${Date.now()}-${Math.round(elapsed)}-${cubeTypeSelect.value}`,
       timeMs: Math.round(elapsed),
       cubeType: cubeTypeSelect.value,
       createdAt: new Date().toISOString(),
       synced: false,
     };
-
+    applyTimerState("finished", "Solve saved");
+    display.classList.add("flash-lock");
     pushSolve(solve);
     renderTable();
     renderStats();
     syncSolve(solve);
+    resetStateTimeout = setTimeout(() => {
+      display.classList.remove("flash-lock");
+      setInspectionState();
+    }, FINISH_FLASH_MS);
   };
 
-  const onSpace = (event) => {
-    if (event.code !== "Space") return;
-    const inFormField = ["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName || "");
-    if (inFormField) return;
+  const isSpaceEvent = (event) => {
+    const key = event.key;
+    return event.code === "Space" || key === " " || key === "Spacebar" || key === "Space";
+  };
+
+  const isTypingTarget = (event) => {
+    const target = event.target;
+    if (target instanceof HTMLElement && target.isContentEditable) return true;
+    const tagName = target?.tagName || document.activeElement?.tagName || "";
+    return ["INPUT", "TEXTAREA", "SELECT", "BUTTON"].includes(tagName);
+  };
+
+  const onSpaceDown = (event) => {
+    if (!isSpaceEvent(event)) return;
+    if (isTypingTarget(event)) return;
     event.preventDefault();
+    if (event.repeat) return;
+    const now = performance.now();
+    if (now < lockUntil) return;
 
     if (isRunning) {
       stopTimer();
+      lockUntil = now + INPUT_GUARD_MS;
+      spaceHeld = false;
       return;
     }
 
-    if (isInspecting) {
-      clearInterval(inspectionInterval);
-      isInspecting = false;
-      startTimer();
-      return;
-    }
+    if (spaceHeld) return;
+    spaceHeld = true;
+    applyTimerState("ready", "Release to start");
+  };
 
-    display.textContent = "00:00.000";
-    if (inspectionMode.value === "on") {
-      startInspection();
-    } else {
-      startTimer();
+  const onSpaceUp = (event) => {
+    if (!isSpaceEvent(event)) return;
+    if (isTypingTarget(event)) return;
+    event.preventDefault();
+    if (!spaceHeld) return;
+    spaceHeld = false;
+    if (isRunning) return;
+
+    const now = performance.now();
+    if (now < lockUntil) return;
+    lockUntil = now + INPUT_GUARD_MS;
+    startTimer();
+  };
+
+  const resetHoldState = () => {
+    if (spaceHeld && !isRunning) {
+      spaceHeld = false;
+      setInspectionState();
     }
   };
 
-  document.addEventListener("keydown", onSpace);
+  document.addEventListener("keydown", onSpaceDown);
+  document.addEventListener("keyup", onSpaceUp);
+  window.addEventListener("blur", resetHoldState);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) resetHoldState();
+  });
+
+  inspectionMode?.addEventListener("change", () => {
+    if (!isRunning && !spaceHeld) setInspectionState();
+  });
 
   cubeTypeSelect?.addEventListener("change", renderStats);
 
@@ -676,6 +778,7 @@ function initTimerPage() {
     setStatus(status, "Cookie consent declined: solves are stored only in memory for this session.");
   }
 
+  setInspectionState();
   renderStats();
   renderTable();
 }
